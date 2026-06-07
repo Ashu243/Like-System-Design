@@ -1,0 +1,36 @@
+
+services:
+  # backend:
+  #   build: 
+  #     context: ./backend
+  #     dockerfile: Dockerfile
+
+  #   ports:
+  #     - 3000:3000
+
+  #   container_name: express-container
+  #   depends_on:
+  #     - mongo
+  #     - redis
+
+  redis:
+    image: redis
+
+    ports:
+      - 6379:6379
+
+    container_name: redis-container
+
+
+  mongo:
+    image: mongo
+
+    ports:
+      - 27017:27017
+
+    container_name: mongodb-container
+    volumes:
+      - mongo_db:/data/db
+
+volumes:
+  mongo_db:
